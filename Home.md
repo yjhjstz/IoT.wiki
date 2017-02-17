@@ -23,17 +23,17 @@ module.exports = config;
 
 ### 定义 Schema
 The various built-in Mongoose Schema Types.
-- String
-- Number
-- Date
-- Buffer
-- Boolean
-- Mixed
-- ObjectId
-- Array
+   - String
+   - Number
+   - Date
+   - Buffer
+   - Boolean
+   - Mixed
+   - ObjectId
+   - Array
 
 
-  - **models/air.js**
+- **models/air.js**
 
 ```js
 const mongoose = require('mongoose');
