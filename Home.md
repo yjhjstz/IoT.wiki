@@ -2,7 +2,7 @@
 
 ### 配置连接数据库
 - 新增 `config/config.js` 文件
- ```js
+```js
 'use strict';
 var config = {
     name: 'production',
@@ -11,7 +11,7 @@ var config = {
 
 module.exports = config;
 ```
-- app.js
+- app.js 连接 DB
 ```js
  var mongoose = require("mongoose");
  // Connect to mongodb
@@ -23,7 +23,8 @@ module.exports = config;
 
 ### 定义 Schema
 - models/air.js
- ```js
+
+```js
 const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 
@@ -82,4 +83,35 @@ exports.saveMetrics = (payload) => {
           console.log(raw);
     });
 }
+```
+
+### MapReduce 
+```js
+'use strict';
+var Air = require('../models/air');
+
+
+module.exports.getAvgPm25ByID = function(query, callback) {
+    var o = {}, self = this;
+    o.query = query;
+    o.map = function () {
+        var ts = this.updated;
+        var time = new Date(ts.getFullYear(), ts.getMonth(), ts.getDay());
+
+        emit({ts: time, sensorId: this.sensorId }, this.sum/this.count);
+    };
+    o.reduce = function (key, values) {
+        return Array.sum(values) / values.length;
+    };
+
+    o.out = { replace: 'avgPm25ByID' };
+    o.verbose = true;
+
+    Air.mapReduce(o, function (err, model, stats) {
+      console.log(stats);
+      model.find().exec(function (err, docs) {
+        callback(err, docs);
+      });
+    });
+};
 ```
