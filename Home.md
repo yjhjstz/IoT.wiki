@@ -6,11 +6,14 @@
 'use strict';
 var config = {
     name: 'production',
-    mongodb: 'mongodb://user:pass@host1:port1,host2:port2/iot?replicaSet=name'
+    mongodb: 'mongodb://user:pass@host1:port1,host2:port2/iot?replicaSet=name&authSource=admin'
 };
 
 module.exports = config;
 ```
+
+不使用 `admin` 库，而是用 `admin` 鉴权创建 `iot`库。
+
 - app.js 连接 DB
 ```js
  var mongoose = require("mongoose");
