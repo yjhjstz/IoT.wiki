@@ -1,6 +1,6 @@
 ## tutorial
 
-### 配置连接数据库
+### 1 配置连接数据库
 - 新增 `config/config.js` 文件
 ```js
 'use strict';
@@ -12,7 +12,7 @@ var config = {
 module.exports = config;
 ```
 
-不使用 `admin` 库，而是用 `admin` 鉴权创建 `iot`库。
+不使用默认的 `admin` 库，而是用 `admin` 鉴权创建 `iot`库。
 
 - app.js 连接 DB
 ```js
@@ -24,7 +24,7 @@ module.exports = config;
  });
 ```
 
-### 定义 Schema
+### 2 定义 Schema
 The various built-in Mongoose Schema Types.
    - String
    - Number
@@ -60,7 +60,7 @@ const ModelClass = mongoose.model('air', airSchema);
 module.exports = ModelClass;
 ```
 
-### 数据接收
+### 3.1 数据接收
 - mqtt/mqttBroker.js
 ```js
 broker.on('published', function(packet, client){
@@ -72,7 +72,7 @@ broker.on('published', function(packet, client){
     }
 });
 ```
-### 数据保存
+### 3.2 数据保存函数
 - mqtt/stats.js
 ```js
 'use strict';
@@ -98,8 +98,13 @@ exports.saveMetrics = (payload) => {
     });
 }
 ```
+### 3.3  mock data
+* server: node bin/www
+* mock client: node client/client.js 1
 
-### MapReduce 
+### 3.4 DMS or shell 查看数据
+
+### 4 MapReduce 数据分析
 ```js
 'use strict';
 var Air = require('../models/air');
