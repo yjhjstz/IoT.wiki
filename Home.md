@@ -53,7 +53,6 @@ const airSchema = new Schema({
 });
 
 airSchema.index({updated:-1, sensorId:1}, {unique: true}); // schema level
-airSchema.index({location: '2dsphere'});
 
 const ModelClass = mongoose.model('air', airSchema);
 
@@ -73,7 +72,7 @@ broker.on('published', function(packet, client){
 });
 ```
 ### 3.2 数据保存函数
-- mqtt/stats.js
+- models/stats.js
 ```js
 'use strict';
 const util = require('../utils/common');
