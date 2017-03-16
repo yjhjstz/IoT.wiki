@@ -23,6 +23,7 @@ module.exports = config;
     console.log("Successfully connected to mongodb");
  });
 ```
+执行 `$ node app.js`， 验证是否能成功连接。
 
 ### 2 定义 Schema
 The various built-in Mongoose Schema Types.
@@ -98,10 +99,11 @@ exports.saveMetrics = (payload) => {
 }
 ```
 ### 3.3  mock data
-* server: node bin/www
-* mock client: node client/client.js 1
+* run server: node bin/www
+* run mock client: node client/client.js 1
 
-### 3.4 DMS or shell 查看数据
+### 3.4 DMS  查看数据
+访问Demo：http://106.15.33.105:8001，查看AQI指数。
 
 ### 4 MapReduce 数据分析
 ```js
