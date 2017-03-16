@@ -103,7 +103,7 @@ exports.saveMetrics = (payload) => {
 * run mock client: node client/client.js 1
 
 ### 3.4 DMS  查看数据
-访问Demo：http://106.15.33.105:8001，查看AQI指数。
+访问Demo：http://106.15.33.105:8001 ,查看AQI指数。
 
 ### 4 MapReduce 数据分析
 ```js
