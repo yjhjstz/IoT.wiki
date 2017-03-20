@@ -21,7 +21,8 @@ var config = {
 
 module.exports = config;
 ```
-`host1:port1` 填节点1的信息，`host2:port2` 填节点2的信息。`replicaSet=name`的name替换成副本集的名称。
+user:pass填购买时配置的用户名和密码
+`host1:port1` 填节点1的信息，`host2:port2` 填节点2的信息。`replicaSet=name`的｀name｀替换成副本集的名称。
 
 
 不使用默认的 `admin` 库，而是用 `admin` 鉴权创建 `iot`库。
