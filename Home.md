@@ -44,13 +44,13 @@ const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 
 const airSchema = new Schema({
-    sensorId: { type: Number, default: 0 },
-    updated: { type: Date, default: Date.now },
-    count: { type: Number, default: 0 },
-    sum: { type: Number, default: 0 },
-    pm25: [ {} ],
-    probe: String,
-    location: []
+    sensorId: { type: Number, default: 0 }, //传感器ID
+    updated: { type: Date, default: Date.now }, //更新时间
+    count: { type: Number, default: 0 },// 分钟内都有效数据个数
+    sum: { type: Number, default: 0 },// 分钟内都有效数据和值
+    pm25: [ {} ],// 秒级数据数组，"3":171, 表示第3秒的值
+    probe: String,// 传感器类型
+    location: [] //经纬度
 });
 
 airSchema.index({updated:-1, sensorId:1}, {unique: true}); // schema level
@@ -104,34 +104,3 @@ exports.saveMetrics = (payload) => {
 
 ### 3.4 DMS  查看数据
 访问Demo：http://106.15.33.105:8001 ,查看AQI指数。
-
-### 4 MapReduce 数据分析
-```js
-'use strict';
-var Air = require('../models/air');
-
-
-module.exports.getAvgPm25ByID = function(query, callback) {
-    var o = {}, self = this;
-    o.query = query;
-    o.map = function () {
-        var ts = this.updated;
-        var time = new Date(ts.getFullYear(), ts.getMonth(), ts.getDay());
-
-        emit({ts: time, sensorId: this.sensorId }, this.sum/this.count);
-    };
-    o.reduce = function (key, values) {
-        return Array.sum(values) / values.length;
-    };
-
-    o.out = { replace: 'avgPm25ByID' };
-    o.verbose = true;
-
-    Air.mapReduce(o, function (err, model, stats) {
-      console.log(stats);
-      model.find().exec(function (err, docs) {
-        callback(err, docs);
-      });
-    });
-};
-```
